@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Purrwell Cat Hospital - a calm, dog-free veterinary hospital for cats only.">
+  <meta name="theme-color" content="#fff7ee">
+  <title>Purrwell Cat Hospital | Veterinary Care for Cats Only</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="#home" class="brand"><span class="brand-mark" aria-hidden="true">&#128049;</span>Purrwell <em>Cat Hospital</em></a>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#vets" class="nav-link">Our Vets</a></li>
+        <li><a href="#care" class="nav-link">Cat Care</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li><a href="#book" class="btn btn-primary btn-sm">Book a Visit</a></li>
+      </ul>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">&#127769;</button>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">Cats only. No dogs. Ever.</span>
+          <h1>Gentle care for the cat who <span class="accent">rules your home.</span></h1>
+          <p class="lead" id="hero-tagline"></p>
+          <div class="hero-actions">
+            <a href="#book" class="btn btn-primary">Book a Visit</a>
+            <a href="#vets" class="btn btn-ghost">Meet Our Cat Vets</a>
+          </div>
+          <dl class="stats" id="hero-stats" aria-label="Hospital statistics"></dl>
+        </div>
+
+        <div class="hero-art reveal">
+          <svg viewBox="0 0 420 420" class="cat-art" aria-hidden="true">
+            <circle cx="210" cy="215" r="190" class="art-bg"/>
+            <path class="tail" d="M290 340 C380 350 392 262 344 240"/>
+            <ellipse cx="210" cy="305" rx="100" ry="82" class="fur"/>
+            <path class="fur" d="M120 160 L118 62 L186 108 Z M300 160 L302 62 L234 108 Z"/>
+            <path class="ear" d="M133 126 L132 86 L164 108 Z M287 126 L288 86 L256 108 Z"/>
+            <ellipse cx="210" cy="180" rx="108" ry="92" class="fur"/>
+            <g class="eyes"><ellipse cx="170" cy="172" rx="13" ry="18"/><ellipse cx="250" cy="172" rx="13" ry="18"/></g>
+            <ellipse cx="210" cy="220" rx="46" ry="31" class="muzzle"/>
+            <path class="nose" d="M199 205 H221 L210 218 Z"/>
+            <path class="line" d="M210 218 Q208 234 192 230 M210 218 Q212 234 228 230"/>
+            <path class="line whisk" d="M150 212 L78 200 M150 226 L82 236 M270 212 L342 200 M270 226 L338 236"/>
+            <path class="collar" d="M142 252 Q210 292 278 252"/>
+            <circle cx="210" cy="280" r="14" class="tag"/>
+            <ellipse cx="168" cy="374" rx="30" ry="19" class="muzzle"/>
+            <ellipse cx="252" cy="374" rx="30" ry="19" class="muzzle"/>
+          </svg>
+          <button type="button" class="badge badge-1" data-popup="dogfree">&#128062; Cat-free waiting room</button>
+          <button type="button" class="badge badge-2" data-popup="emergency">&#128680; Cat Emergency Assistance</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <header class="head reveal">
+          <span class="eyebrow">What we do</span>
+          <h2>Services made for cats</h2>
+          <p>From first kitten visit to senior care.</p>
+        </header>
+        <div class="grid reveal" id="services-grid"></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="vets">
+      <div class="container">
+        <header class="head reveal">
+          <span class="eyebrow">Our team</span>
+          <h2>Meet our cat vets</h2>
+          <p>Find the right vet for your cat.</p>
+        </header>
+        <form class="card filters reveal" id="vet-filters" role="search" aria-label="Filter vets" onsubmit="return false">
+          <label>Search by name<input type="search" id="filter-search" placeholder="e.g. Santos" autocomplete="off"></label>
+          <label>Service<select id="filter-specialty"></select></label>
+          <label>Sort by
+            <select id="filter-sort">
+              <option value="recommended">Recommended</option>
+              <option value="experience">Most experience</option>
+              <option value="name">Last name A-Z</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" id="filter-today"> Available today</label>
+          <button type="button" class="btn btn-ghost btn-sm" id="filter-reset">Reset</button>
+        </form>
+        <p class="muted" id="vet-count" role="status"></p>
+        <div class="grid" id="vets-grid"></div>
+        <p class="empty" id="vet-empty" hidden>No vets match. Try resetting the filters.</p>
+      </div>
+    </section>
+
+    <section class="section" id="care">
+      <div class="container care-grid">
+        <div class="reveal">
+          <span class="eyebrow">Why cats only</span>
+          <h2>A quieter visit means a calmer cat</h2>
+          <ul class="ticks">
+            <li><strong>No barking.</strong> Dogs are never seen here, so there is less to be scared of.</li>
+            <li><strong>Cat-sized everything.</strong> Exam tables, tools and suites are chosen for cats.</li>
+            <li><strong>Slow, gentle handling.</strong> We let your cat set the pace.</li>
+          </ul>
+        </div>
+        <div class="faq reveal">
+          <h3>Before your visit</h3>
+          <details open><summary>How should I bring my cat?</summary><p>Use a closed, secure carrier. A familiar blanket inside helps your cat feel safe.</p></details>
+          <details><summary>What should I bring?</summary><p>Vaccine records, a list of current medicines, and notes on eating, drinking and litter box changes.</p></details>
+          <details><summary>When is it an emergency?</summary><p>Trouble breathing, straining without passing urine, collapse, seizures, serious injury or possible poisoning. Call right away.</p></details>
+          <details><summary>Do you treat dogs or other pets?</summary><p>No. Purrwell is for cats only.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="book">
+      <div class="container book-grid">
+        <div class="reveal">
+          <span class="eyebrow">Plan your visit</span>
+          <h2>Book a visit for your cat</h2>
+          <p>Tell us about your cat, then choose a service, vet, date and time.</p>
+          <p class="notice"><strong>Demonstration website.</strong> Requests stay in this page only and are not sent to a real clinic. Please do not enter real personal details.</p>
+          <h3>Your requests <span class="pill" id="appointment-count">0</span></h3>
+          <ul class="requests" id="appointment-list" aria-live="polite"></ul>
+          <p class="empty" id="appointment-empty">No requests yet.</p>
+        </div>
+
+        <form class="card booking reveal" id="appointment-form" novalidate aria-label="Cat visit request form">
+          <div class="field"><label for="catName">Cat's name</label><input type="text" id="catName" placeholder="Mochi" aria-describedby="err-catName"><span class="error" id="err-catName" role="alert"></span></div>
+          <div class="field"><label for="fullName">Your name</label><input type="text" id="fullName" autocomplete="name" placeholder="Juan Dela Cruz" aria-describedby="err-fullName"><span class="error" id="err-fullName" role="alert"></span></div>
+          <div class="field"><label for="email">Email</label><input type="email" id="email" autocomplete="email" placeholder="name@example.com" aria-describedby="err-email"><span class="error" id="err-email" role="alert"></span></div>
+          <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" autocomplete="tel" placeholder="0917 000 0000" aria-describedby="err-phone"><span class="error" id="err-phone" role="alert"></span></div>
+          <div class="field"><label for="department">Service</label><select id="department" aria-describedby="err-department"></select><span class="error" id="err-department" role="alert"></span></div>
+          <div class="field"><label for="doctor">Vet</label><select id="doctor" aria-describedby="err-doctor"></select><span class="error" id="err-doctor" role="alert"></span></div>
+          <div class="field"><label for="date">Preferred date</label><input type="date" id="date" aria-describedby="err-date"><span class="error" id="err-date" role="alert"></span></div>
+          <div class="field"><label for="time">Preferred time</label><select id="time" aria-describedby="err-time"></select><span class="error" id="err-time" role="alert"></span></div>
+          <div class="field wide"><label for="reason">Reason for visit (optional)</label><input type="text" id="reason" maxlength="80" list="visit-types" placeholder="e.g. Yearly check-up"><datalist id="visit-types"></datalist></div>
+          <div class="field wide"><label class="check"><input type="checkbox" id="consent" aria-describedby="err-consent"> I understand this is a demonstration.</label><span class="error" id="err-consent" role="alert"></span></div>
+          <button type="submit" class="btn btn-primary wide">Request Visit</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-wave" aria-hidden="true"></div>
+    <div class="paws" aria-hidden="true"><span>&#128062;</span><span>&#128062;</span><span>&#128062;</span><span>&#128062;</span><span>&#128062;</span><span>&#128062;</span></div>
+    <div class="walker" aria-hidden="true"><span>&#128008;</span></div>
+
+    <div class="container footer-grid">
+      <div class="reveal"><h3>&#128049; Purrwell Cat Hospital</h3><p>Veterinary care for cats, and only cats.</p></div>
+      <div class="reveal"><h3>Contact</h3><ul><li data-hospital="phone"></li><li data-hospital="email"></li><li data-hospital="address"></li></ul></div>
+      <div class="reveal"><h3>Opening hours</h3><ul id="hours-list"></ul></div>
+    </div>
+
+    <div class="container dev reveal">
+      <div class="dev-inner">
+        <div class="dev-avatar" aria-hidden="true">ML</div>
+        <div>
+          <span class="dev-label">Meet the Developer</span>
+          <strong class="dev-name">Michelle D. Lopez</strong>
+          <span class="dev-course">BSIT 4-A</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" data-popup="developer">Say hello</button>
+      </div>
+    </div>
+
+    <p class="container footer-bottom">&copy; <span id="year"></span> Purrwell Cat Hospital. A fictional hospital made for demonstration. Developed by Michelle D. Lopez, BSIT 4-A.</p>
+  </footer>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <button type="button" class="to-top" id="to-top" aria-label="Back to top" hidden>&uarr;</button>
+
+  <script src="patterns.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
